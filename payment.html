@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Luxe Parfum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">Luxe Parfum</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart <span class="cart-count">0</span></a></li>
+                <li><a href="login.html" class="nav-link">Account</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Payment Page -->
+    <div class="payment-page">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="payment-container">
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div id="payment-items" class="payment-items"></div>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="payment-subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (18%):</span>
+                    <span id="payment-tax">₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <span id="payment-total">₹0</span>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <h2>Select Payment Method</h2>
+                <div class="methods-container">
+                    <div class="payment-method">
+                        <input type="radio" id="upi" name="payment" value="upi" checked>
+                        <label for="upi" class="method-label">
+                            <span class="method-icon">₹</span>
+                            <div>
+                                <p class="method-name">UPI</p>
+                                <p class="method-desc">Pay using UPI ID</p>
+                            </div>
+                        </label>
+                        <div class="method-form" id="upi-form">
+                            <input type="text" placeholder="Enter UPI ID" required>
+                        </div>
+                    </div>
+
+                    <div class="payment-method">
+                        <input type="radio" id="card" name="payment" value="card">
+                        <label for="card" class="method-label">
+                            <span class="method-icon">💳</span>
+                            <div>
+                                <p class="method-name">Credit/Debit Card</p>
+                                <p class="method-desc">Visa, Mastercard, Amex</p>
+                            </div>
+                        </label>
+                        <div class="method-form hidden" id="card-form">
+                            <input type="text" placeholder="Card Number" maxlength="16" required>
+                            <div class="card-row">
+                                <input type="text" placeholder="MM/YY" maxlength="5" required>
+                                <input type="text" placeholder="CVV" maxlength="3" required>
+                            </div>
+                            <input type="text" placeholder="Cardholder Name" required>
+                        </div>
+                    </div>
+
+                    <div class="payment-method">
+                        <input type="radio" id="netbanking" name="payment" value="netbanking">
+                        <label for="netbanking" class="method-label">
+                            <span class="method-icon">🏦</span>
+                            <div>
+                                <p class="method-name">Net Banking</p>
+                                <p class="method-desc">Direct bank transfer</p>
+                            </div>
+                        </label>
+                        <div class="method-form hidden" id="netbanking-form">
+                            <select required>
+                                <option value="">Select your bank</option>
+                                <option value="sbi">State Bank of India</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary full-width" id="pay-btn">Complete Payment</button>
+                <a href="cart.html" class="btn btn-secondary full-width" style="margin-top: 10px;">Back to Cart</a>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Payment Successful!</h2>
+                <p>Thank you for your purchase.</p>
+                <p class="order-id">Order ID: <span id="order-id"></span></p>
+                <a href="index.html" class="btn btn-primary full-width">Return to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Luxe Parfum</h4>
+                <p>Premium fragrances crafted with elegance and sophistication.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxe Parfum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
